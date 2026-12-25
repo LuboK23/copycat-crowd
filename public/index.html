@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+<meta charset="utf-8">
+<title>Copycat Crowd</title>
+<meta name="claude:search" content="A party hide-and-seek game in Bulgarian. Players hide in a crowd of identical blue figures on a yellow town square and do secret tasks while one hunter looks for them. The crowd copies how players moved in earlier rounds. Similar to social stealth and prop hunt games.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f6c62f">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="world" aria-label="Площадът с тълпата"></canvas>
+
+<main id="home" class="screen">
+  <h1>Copycat Crowd</h1>
+  <p class="lead">Скрий се в тълпата. Тя помни как се движиш.</p>
+  <form id="joinForm">
+    <div class="online">
+      <label for="name">Твоето име</label>
+      <input id="name" maxlength="14" autocomplete="nickname" placeholder="Например Ани">
+      <button id="create" type="submit" class="main">Създай стая</button>
+      <div class="row"><input id="code" maxlength="4" autocomplete="off" autocapitalize="characters" placeholder="Код" aria-label="Код на стая"><button id="join" type="button">Влез с код</button></div>
+    </div>
+    <button id="solo" type="button">Играй срещу компютъра</button>
+  </form>
+  <p id="err" role="alert"></p>
+</main>
+
+<section id="lobby" class="screen" hidden>
+  <h2>Стая <span id="roomCode"></span></h2>
+  <button id="invite" class="main">Покани приятели</button>
+  <ul id="people"></ul>
+  <div class="row" id="hostRow"><button id="addAi">Добави робот</button><button id="dropAi">Махни робот</button></div>
+  <button id="start" class="main">Започни</button>
+  <p id="lobbyNote"></p>
+</section>
+
+<section id="hud" hidden>
+  <div id="top"><b id="clock">90</b><span id="status"></span></div>
+  <ul id="tasks"></ul>
+  <div id="acts"><button data-e="1">Танц<kbd>1</kbd></button><button data-e="2">Седни<kbd>2</kbd></button><button data-e="3">Махай<kbd>3</kbd></button></div>
+  <button id="fire">Стреляй</button>
+  <div id="stick" hidden><i></i></div>
+  <p id="toast" role="status"></p>
+</section>
+
+<section id="intro" class="screen" hidden>
+  <p id="introRound"></p><h2 id="introRole"></h2><p id="introText" class="lead"></p><p id="introLearned"></p>
+</section>
+
+<section id="replay" class="screen" hidden><canvas id="clip" width="540" height="960"></canvas></section>
+
+<section id="score" class="screen" hidden>
+  <h2 id="scoreTitle"></h2>
+  <ol id="rows"></ol>
+  <div class="row"><button id="again">Виж пак</button><button id="save" hidden>Запази клипа</button></div>
+  <button id="next" class="main">Следващ рунд</button>
+  <p id="scoreNote"></p>
+</section>
+<script type="module" src="client.js"></script>
+</body>
+</html>
